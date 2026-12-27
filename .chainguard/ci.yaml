@@ -1,0 +1,14 @@
+version: 1
+environment: {}
+checks:
+  license:
+    script: |
+      if [ ! -f LICENSE ]; then
+        echo "::error file=LICENSE::LICENSE is missing. To fix: add a file named LICENSE to the repository root containing your licence text (for example MIT, from https://choosealicense.com)."
+        exit 1
+      fi
+      if ! grep -q '[^[:space:]]' LICENSE; then
+        echo "::error file=LICENSE::LICENSE is empty. To fix: paste your full licence text into it (for example MIT, from https://choosealicense.com)."
+        exit 1
+      fi
+      echo "OK: LICENSE exists and is not empty."
